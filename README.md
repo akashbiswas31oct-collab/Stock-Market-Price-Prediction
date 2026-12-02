@@ -13,7 +13,7 @@
 </p>
 
 <p>
-  <b>Machine learning-based stock market return prediction system with technical indicators, model evaluation and interactive Buy/Sell signals.</b>
+  <b>A machine learning-based stock market return prediction system using historical market data, technical indicators and an interactive Buy/Sell prediction dashboard.</b>
 </p>
 
 </div>
@@ -22,20 +22,20 @@
 
 ## 📌 Project Overview
 
-The **Stock Market Price Prediction** project is a machine learning-based application designed to analyze historical stock market data and predict next-day stock returns.
+The **Stock Market Price Prediction** project is a machine learning-based application developed to analyze historical stock market data and predict next-day stock returns.
 
-The project combines historical stock prices, technical indicators and machine learning algorithms to identify potential market movements and generate Buy/Sell signals.
+The project combines historical stock prices, technical indicators and machine learning regression algorithms to estimate potential market movements.
 
-An interactive dashboard was developed using **Streamlit** to allow users to explore stock predictions and compare model outputs.
+An interactive dashboard was developed using **Streamlit** to display stock information, compare model predictions and generate Buy/Sell signals.
 
 The system focuses on:
 
 - 📈 Next-day stock return prediction
 - 📊 Technical indicator analysis
 - 🤖 Machine learning model comparison
-- 💹 Stock price estimation
+- 💹 Estimated next-day stock prices
 - 🟢 Buy/Sell signal generation
-- 📉 Historical market trend analysis
+- 📉 Model performance evaluation
 
 ---
 
@@ -48,9 +48,9 @@ The system focuses on:
 ### 📊 Stock Market Analysis
 
 - Analyze historical stock prices
-- Identify market trends
+- Study historical market data
 - Calculate technical indicators
-- Study historical returns
+- Examine historical returns
 
 </td>
 <td width="50%">
@@ -60,7 +60,7 @@ The system focuses on:
 - Train multiple regression models
 - Predict next-day stock returns
 - Compare model performance
-- Evaluate prediction accuracy
+- Evaluate prediction results
 
 </td>
 </tr>
@@ -116,27 +116,30 @@ The project uses historical stock market data stored in five CSV files.
 
 # 🧹 Data Preprocessing & Feature Engineering
 
-Before training the machine learning models, historical stock data was processed to generate meaningful features.
+Historical stock market data was processed to generate features for machine learning models.
 
 ### Technical Indicators & Features
 
 | Feature | Description |
 |---|---|
-| Open_vs_PrevClose | Opening price compared with previous closing price |
+| Open_vs_PrevClose | Opening price relative to previous closing price |
 | Close_vs_SMA20 | Closing price relative to 20-day moving average |
-| SMA50_vs_SMA200 | Comparison of 50-day and 200-day moving averages |
+| SMA50_vs_SMA200 | Relationship between 50-day and 200-day moving averages |
 | BB_pct | Bollinger Bands percentage |
-| RSI_14 | 14-day Relative Strength Index |
+| RSI_14 | 14-period Relative Strength Index |
+| RSI_14_lag1 | Previous day's RSI value |
 | MACD_hist_norm | Normalized MACD histogram |
-| Returns_1d | One-day historical return |
-| Returns_5d | Five-day historical return |
-| Returns_21d | Twenty-one-day historical return |
+| MACD_hist_lag1 | Previous day's MACD histogram value |
+| Return_1d | One-day historical return |
+| Return_5d | Five-day historical return |
+| Return_21d | Twenty-one-day historical return |
+| Momentum_10d | Ten-day price momentum |
 | Vol_20d | 20-day historical volatility |
 | Vol_ratio | Relative trading volume |
 | Vol_price_ratio | Volume-price relationship |
-| HL_spread | High-Low price spread |
-| Body_size | Difference between opening and closing prices |
-| DayOfWeek | Day of the week |
+| HL_spread | High-Low price spread relative to closing price |
+| Body_size | Difference between opening and closing prices relative to opening price |
+| DOW_0–DOW_4 | One-hot encoded weekday features |
 
 ### Data Processing Steps
 
@@ -144,6 +147,7 @@ Before training the machine learning models, historical stock data was processed
 - Generated technical indicators.
 - Created price-based and volume-based features.
 - Calculated historical returns and volatility.
+- Generated lagged indicator features.
 - Prepared features for machine learning models.
 - Applied feature scaling where required.
 
@@ -156,14 +160,16 @@ Three regression algorithms were implemented and evaluated.
 ### 1. Ridge Regression
 
 - Linear regression with L2 regularization.
-- Helps reduce overfitting.
+- Helps control model complexity.
 - Used as a baseline regression model.
+- Uses feature scaling through StandardScaler.
 
 ### 2. Random Forest Regressor
 
 - Ensemble learning algorithm.
 - Combines multiple decision trees.
 - Captures nonlinear relationships in market data.
+- Uses multiple trees to generate predictions.
 
 ### 3. Gradient Boosting Regressor
 
@@ -175,11 +181,11 @@ Three regression algorithms were implemented and evaluated.
 
 | Model | Configuration |
 |---|---|
-| Ridge Regression | Alpha = 1 |
-| Random Forest | 300 estimators, max depth = 6 |
-| Gradient Boosting | 300 estimators, learning rate = 0.03 |
+| Ridge Regression | Alpha = 1.0 |
+| Random Forest | 300 estimators, max depth = 6, min samples leaf = 10, max features = 0.5 |
+| Gradient Boosting | 300 estimators, learning rate = 0.03, max depth = 3 |
 
-The models were trained using an 80:20 training-testing split.
+The models were trained and evaluated using an **80:20 training-testing split**.
 
 ---
 
@@ -189,7 +195,7 @@ The models were evaluated using directional accuracy to measure how often their 
 
 ### Average Directional Accuracy
 
-| Machine Learning Model | Average Accuracy |
+| Machine Learning Model | Average Directional Accuracy |
 |---|---:|
 | Ridge Regression | 48.43% |
 | Random Forest | 50.25% |
@@ -201,8 +207,11 @@ The models were evaluated using directional accuracy to measure how often their 
 - Ridge Regression provided a linear baseline for comparison.
 - Gradient Boosting offered another ensemble-based approach.
 - Model performance varied across individual stocks.
+- All evaluated models produced negative R² scores across the five stocks, indicating limited predictive performance compared with a mean-prediction baseline.
 
 **Note:** Directional accuracy measures whether the predicted return direction matches the actual return direction. It does not represent the percentage accuracy of predicted stock prices.
+
+The results indicate that stock market prediction remains challenging and that the models have limitations in capturing market movements.
 
 ---
 
@@ -239,13 +248,15 @@ The project includes a Streamlit-based dashboard designed to make stock predicti
 
 ### Dashboard Features
 
-- Select supported stocks.
+- Select from five supported stocks.
 - View current stock information.
 - Generate next-day return predictions.
-- Compare predictions from three ML models.
+- Compare predictions from three machine learning models.
 - View estimated next-day stock prices.
 - Display Buy/Sell signals.
-- Explore model prediction results.
+- View directional accuracy and R² performance metrics.
+- Explore recent historical market data.
+- Compare model prediction results.
 
 ---
 
@@ -257,7 +268,6 @@ The project includes a Streamlit-based dashboard designed to make stock predicti
 | Pandas | Data manipulation and analysis |
 | NumPy | Numerical computation |
 | Scikit-learn | Machine learning algorithms |
-| Matplotlib | Data visualization |
 | Streamlit | Interactive dashboard |
 | Git & GitHub | Version control and project hosting |
 
@@ -351,17 +361,18 @@ The application will open in your browser.
 # 🚀 Future Improvements
 
 - Integrating real-time stock market data.
-- Adding LSTM and other deep learning models.
-- Implementing advanced model evaluation metrics.
-- Improving prediction reliability through additional features.
+- Exploring LSTM and other deep learning models.
+- Improving model performance through feature engineering.
+- Experimenting with additional regression algorithms.
 - Adding interactive historical stock price charts.
+- Improving prediction reliability through additional validation.
 - Deploying the application online.
 
 ---
 
 # ⚠️ Disclaimer
 
-This project is developed for academic and educational purposes only.
+This project was developed for academic and educational purposes only.
 
 Stock market predictions are inherently uncertain. The generated predictions and Buy/Sell signals are not guaranteed to be accurate and should not be considered financial advice or recommendations for actual trading.
 
